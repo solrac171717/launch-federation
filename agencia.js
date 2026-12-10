@@ -132,7 +132,7 @@ function closeFlow() {
 }
 const alive = t => flow && flow.token === t && !ob.hidden;
 const backBtn = fn => h('button', { type: 'button', class: 'ob-back', onclick: fn }, '← Atrás');
-const bookBtn = (label, where) => h('a', { class: 'btn btn-primary btn-lg', href: BOOK, 'data-where': where }, label);
+const bookBtn = (label, where) => h('a', { class: 'btn btn-primary btn-lg', href: BOOK, target: '_blank', rel: 'noopener', 'data-where': where }, label);
 
 async function stepAnalyze(token) {
   const hostShown = flow.raw.replace(/^https?:\/\//i, '').replace(/\/.*$/, '').slice(0, 60);
@@ -178,7 +178,7 @@ function stepGaps() {
 }
 function stepReport() {
   const r = flow.result, perks = [r.gaps > 0 ? `Las ${r.gaps} ${r.gaps === 1 ? 'brecha' : 'brechas'} de tu web, con cómo arreglar cada una` : 'Una revisión a fondo de tu web y de tu contenido', 'Cuántas veces te citan ChatGPT, Claude, Perplexity y Gemini, pregunta a pregunta', 'Tus competidores medidos señal por señal', 'Un plan de 90 días para crecer un 30 %, o trabajamos gratis'];
-  show(h('div', { class: 'ob-s4' }, h('h2', {}, 'Desbloquea tu informe completo'), h('p', { class: 'ob-sub' }, 'En una llamada de 30 minutos te lo enseñamos todo y te decimos qué haríamos primero. Sin tarjeta y sin iniciar sesión.'),
+  show(h('div', { class: 'ob-s4' }, h('h2', {}, 'Desbloquea tu informe completo'), h('p', { class: 'ob-sub' }, 'En una llamada de 15 minutos te lo enseñamos todo y te decimos qué haríamos primero. Sin tarjeta y sin iniciar sesión.'),
     h('ul', { class: 'ob-perks' }, ...perks.map(t => h('li', {}, checkIcon(), t))),
     h('div', { class: 'ob-actions col' }, bookBtn('Reservar llamada gratuita', 'ob-report'), h('button', { type: 'button', class: 'btn btn-ghost', onclick: () => { closeFlow(); $('planes').scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' }); } }, 'Ver planes'), backBtn(stepGaps)),
     h('p', { class: 'ob-fine' }, 'No guardamos tu diagnóstico ni los datos de tu web.')), 3);
