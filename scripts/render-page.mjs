@@ -4,6 +4,13 @@
 
 export const WA = 'https://wa.me/34691164929?text=Hola%2C%20quiero%20conseguir%20clientes%20a%20trav%C3%A9s%20de%20Google%20y%20ChatGPT%20en%20autom%C3%A1tico%20y%20quiero%20agendar%20una%20llamada%20de%2015%20minutos';
 
+/** WhatsApp link with the generic message plus the page the lead comes from, so the owner knows what they read. */
+export const waFor = p => `${WA}%20(vengo%20de%3A%20${encodeURIComponent((p.crumb || p.h1).replace(/<[^>]*>/g, ''))})`;
+const ctaBtn = (p, where, label = 'Agendar llamada gratis por WhatsApp') => `<a class="g-btn g-wa" href="${waFor(p)}" target="_blank" rel="noopener" data-where="${where}"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.5-.2Z"/></svg>${label}</a>`;
+/** A CTA in the middle of the text: shown before the third section of every guide. */
+const midCta = p => `<aside class="g-mid"><div><p class="g-mid-t">¿Prefieres que lo hagamos por ti?</p><p>Agenda una llamada gratis de 15 minutos y te decimos qué te está costando clientes en ChatGPT y Google.</p></div>${ctaBtn(p, 'g-mid')}</aside>`;
+const withMidCta = (html, p) => { let n = 0; return html.replace(/<h2 id=/g, m => (++n === 3 ? midCta(p) + '\n' : '') + m); };
+
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const plain = h => String(h).replace(/<[^>]*>/g, '').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
 export const slugify = s => plain(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
@@ -18,7 +25,8 @@ function withToc(body) {
 
 export function renderPage(p, { site = '', pages = [] } = {}) {
   const url = `${site}${p.path}`;
-  const { html: body, toc } = withToc(p.body);
+  const { html: tocBody, toc } = withToc(p.body);
+  const body = p.type === 'hub' ? tocBody : withMidCta(tocBody, p);
   const crumbs = [{ name: 'Inicio', path: '/' }, ...(p.type === 'hub' ? [] : [{ name: 'Recursos', path: '/recursos' }]), { name: p.crumb || p.h1, path: p.path }];
   const related = (p.related || []).map(path => pages.find(x => x.path === path)).filter(Boolean);
 
@@ -59,7 +67,7 @@ ${ld}
   <div class="g-wrap g-bar">
     <a class="g-logo" href="/"><img src="/assets/logo-o.png" alt="" width="28" height="28"><span>OWNED MAP</span></a>
     <nav aria-label="Principal"><a href="/recursos">Recursos</a><a href="/#planes">Planes</a></nav>
-    <a class="g-btn g-btn-sm" href="${WA}" target="_blank" rel="noopener" data-where="g-header">Reservar llamada</a>
+    <a class="g-btn g-btn-sm" href="${waFor(p)}" target="_blank" rel="noopener" data-where="g-header">Llamada gratis</a>
   </div>
 </header>
 <main id="main" class="g-wrap">
@@ -71,7 +79,7 @@ ${ld}
       <p class="g-lead">${p.lead}</p>
       ${p.type !== 'hub' ? `<p class="g-meta">Por el equipo de Owned Map · Actualizado el <time datetime="${p.updated || p.published}">${fecha(p.updated || p.published)}</time>${p.mins ? ` · ${p.mins} min de lectura` : ''}</p>` : ''}
     </header>
-    ${p.tool || ''}
+    ${p.tool ? p.tool + `\n    <aside class="g-mid g-after-tool"><div><p class="g-mid-t">¿Quieres recuperar ese tráfico?</p><p>En una llamada gratis de 15 minutos te decimos cómo hacerlo en tu caso.</p></div>${ctaBtn(p, 'g-tool')}</aside>` : ''}
     ${toc.length > 2 ? `<nav class="g-toc" aria-label="En esta página"><p>En esta página</p><ol>${toc.map(t => `<li><a href="#${t.id}">${esc(t.t)}</a></li>`).join('')}</ol></nav>` : ''}
     <div class="g-body">
 ${body}
@@ -79,8 +87,8 @@ ${body}
     ${p.faq?.length ? `<section class="g-faq" aria-labelledby="preguntas"><h2 id="preguntas">Preguntas frecuentes</h2>${p.faq.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</section>` : ''}
     <aside class="g-cta">
       <p class="g-cta-t">${p.cta || '¿Quieres que lo hagamos por ti?'}</p>
-      <p>Te decimos en 15 minutos qué preguntas te están costando clientes y qué haríamos primero. Sin compromiso.</p>
-      <a class="g-btn" href="${WA}" target="_blank" rel="noopener" data-where="g-cta">Hablar por WhatsApp</a>
+      <p>Llamada gratis de 15 minutos: te decimos qué preguntas te están costando clientes y qué haríamos primero. Sin compromiso.</p>
+      ${ctaBtn(p, 'g-cta')}
     </aside>
     ${related.length ? `<nav class="g-rel" aria-label="Sigue leyendo"><h2>Sigue leyendo</h2><ul>${related.map(r => `<li><a href="${r.path}">${esc(r.crumb || plain(r.h1))}</a><span>${esc(r.description)}</span></li>`).join('')}</ul></nav>` : ''}
   </article>
@@ -89,6 +97,7 @@ ${body}
   <div class="g-wrap"><a class="g-logo" href="/"><img src="/assets/logo-o.png" alt="" width="22" height="22"><span>OWNED MAP</span></a>
   <p>Agencia de posicionamiento en ChatGPT, Claude, Perplexity, Gemini y Google. <a href="/recursos">Recursos</a> · <a href="/privacidad.html">Privacidad</a> · <a href="/terminos.html">Términos</a> · <a href="mailto:support@ownedmap.com">support@ownedmap.com</a></p></div>
 </footer>
+<div class="g-sticky">${ctaBtn(p, 'g-sticky', 'Llamada gratis por WhatsApp')}</div>
 ${p.script ? `<script type="module">\n${p.script}\n</script>` : ''}
 </body>
 </html>

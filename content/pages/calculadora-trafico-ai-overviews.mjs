@@ -6,7 +6,7 @@ export default {
   crumb: 'Calculadora de tráfico perdido por AI Overviews',
   title: 'Calculadora de tráfico perdido por AI Overviews (en euros) | Owned Map',
   h1: 'Calculadora de tráfico perdido por AI Overviews',
-  description: 'Calculadora de tráfico perdido por AI Overviews: mete tus clics de Search Console y descubre cuántos clics, leads y euros al mes te quitan los resúmenes de IA de Google.',
+  description: 'Calculadora de tráfico perdido por AI Overviews: mete tus clics de Search Console y mira cuántos clientes y euros te quita el resumen de IA de Google.',
   lead: 'Esta calculadora de tráfico perdido por AI Overviews convierte tus datos de Google Search Console en lo que de verdad importa: cuántos clics, cuántos contactos y cuántos euros al mes se quedan en el resumen de IA de Google en lugar de llegar a tu web.',
   mins: 6,
   tool: `<section class="g-calc" aria-label="Calculadora">

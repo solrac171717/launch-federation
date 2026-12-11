@@ -6,7 +6,7 @@ export default {
   crumb: 'Aparecer en ChatGPT siendo clínica dental',
   title: 'Cómo aparecer en ChatGPT siendo una clínica dental (guía 2026)',
   h1: 'Cómo aparecer en ChatGPT siendo una clínica dental',
-  description: 'Cómo aparecer en ChatGPT siendo una clínica dental: 15 preguntas para medirte, robots.txt, datos estructurados Dentist, directorios que lee la IA y un plan de 90 días.',
+  description: 'Cómo aparecer en ChatGPT siendo una clínica dental: 15 preguntas para medirte, robots.txt, schema Dentist, directorios que lee la IA y plan de 90 días.',
   lead: 'Para aparecer en ChatGPT siendo una clínica dental necesitas tres cosas: que los rastreadores de la IA puedan leer tu web, que tu web conteste las preguntas que hacen los pacientes antes de pedir cita, y que otras fuentes fiables (Google, Doctoralia, Top Doctors, prensa local) digan lo mismo que tú sobre tu clínica. Esta guía te da el paso a paso, con las preguntas exactas para medirte y el código que necesitas.',
   mins: 11,
   body: `<h2>Por qué ChatGPT ya decide a qué dentista va tu paciente</h2>

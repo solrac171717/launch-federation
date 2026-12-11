@@ -6,7 +6,7 @@ export default {
   crumb: 'Aparecer en ChatGPT siendo inmobiliaria',
   title: 'Cómo aparecer en ChatGPT siendo una inmobiliaria (guía 2026)',
   h1: 'Cómo aparecer en ChatGPT siendo una inmobiliaria',
-  description: 'Cómo aparecer en ChatGPT siendo una inmobiliaria: preguntas de compradores y vendedores para medirte, páginas de barrio con datos propios, schema RealEstateAgent y portales.',
+  description: 'Cómo aparecer en ChatGPT siendo una inmobiliaria: preguntas para medirte, páginas de barrio con datos propios, schema RealEstateAgent y portales.',
   lead: 'Para aparecer en ChatGPT siendo una inmobiliaria no basta con tener pisos publicados en los portales: la IA recomienda agencias que demuestran conocer una zona concreta, con datos propios del mercado, reseñas que hablan de operaciones reales y una ficha coherente en Google y en los portales. Esta guía te explica cómo conseguirlo, tanto si captas compradores como si buscas propietarios que quieren vender.',
   mins: 10,
   body: `<h2>Lo que cambia cuando el cliente pregunta a la IA</h2>

@@ -78,3 +78,38 @@ test('links between pages describe their target', () => {
   }
 });
 
+
+// ---- Content pages: stricter anti-cannibalization and conversion checks --------------------------------
+const STOP = new Set(['de', 'la', 'el', 'en', 'y', 'a', 'para', 'por', 'una', 'un', 'los', 'las', 'del', 'como', 'que', 'siendo', 'tu', 'mi', 'con']);
+const tokens = ph => new Set(norm(ph).split(' ').filter(w => !STOP.has(w)));
+const jaccard = (a, b) => { const A = tokens(a), B = tokens(b); const i = [...A].filter(x => B.has(x)).length; return i / (A.size + B.size - i); };
+
+test('no two pages target near-identical searches (primary phrases share less than 75% of their words)', () => {
+  const all = [...SEO_MAP, ...PLANNED].filter(e => e.primary);
+  for (const a of all) for (const b of all) if (a !== b && a.path < b.path) {
+    for (const pa of phrases(a)) for (const pb of phrases(b)) assert.ok(jaccard(pa, pb) < .75, `"${pa}" (${a.path}) is too close to "${pb}" (${b.path})`);
+  }
+});
+
+test('no section heading of a page targets another page’s phrase', () => {
+  const all = [...SEO_MAP, ...PLANNED].filter(e => e.primary);
+  for (const p of PAGES) for (const m of renderPage(p, { pages: PAGES }).matchAll(/<h[23][^>]*>([\s\S]*?)<\/h[23]>/g)) {
+    const h = norm(m[1].replace(/<[^>]*>/g, ' '));
+    for (const e of all) if (e.path !== p.path) for (const ph of phrases(e).map(norm)) assert.ok(!h.includes(ph), `${p.path} heading "${h}" uses "${ph}", owned by ${e.path}`);
+  }
+});
+
+test('every content page is mapped, and every mapped content page exists', () => {
+  const mapped = SEO_MAP.filter(e => ['guide', 'tool', 'hub', 'local'].includes(e.type)).map(e => e.path).sort();
+  assert.deepEqual(PAGES.map(p => p.path).sort(), mapped);
+});
+
+test('every content page has at least 3 WhatsApp CTAs to book the free call, plus a mid-text one in guides', () => {
+  for (const p of PAGES) {
+    const h = renderPage(p, { pages: PAGES }), wa = [...h.matchAll(/href="https:\/\/wa\.me\/34691164929\?text=[^"]+"/g)];
+    assert.ok(wa.length >= 3, `${p.path}: ${wa.length} WhatsApp CTAs`);
+    if (p.type !== 'hub') assert.match(h, /class="g-mid"/, `${p.path}: CTA in the middle of the text`);
+    assert.ok(p.description.length <= 160 && p.description.length >= 110, `${p.path}: description length ${p.description.length}`);
+    assert.ok(p.title.length <= 70, `${p.path}: title length ${p.title.length}`);
+  }
+});
