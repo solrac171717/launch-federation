@@ -2,8 +2,10 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { SEO_MAP, PLANNED, phrases } from '../content/seo-map.mjs';
+import { PAGES } from '../content/pages/index.mjs';
+import { renderPage } from '../scripts/render-page.mjs';
 
-const norm = s => String(s).toLowerCase().replace(/&[a-z]+;/g, ' ').replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim();
+const norm = s => String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/&[a-z]+;/g, ' ').replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim();
 const grab = (html, re) => { const m = html.match(re); return m ? m[1].replace(/<[^>]*>/g, ' ') : ''; };
 
 // What each live page says about itself: the three places Google reads first.
@@ -11,6 +13,7 @@ const pages = {};
 for (const f of ['index.html', 'activos.html', 'privacy.html', 'terms.html', 'privacidad.html', 'terminos.html']) {
   const h = readFileSync(f, 'utf8'); pages[f === 'index.html' ? '/' : f === 'activos.html' ? '/activos' : `/${f}`] = { html: h, body: h };
 }
+for (const p of PAGES) { const h = renderPage(p, { pages: PAGES }); pages[p.path] = { html: h, body: h }; }
 for (const [path, pg] of Object.entries(pages)) {
   pg.title = norm(grab(pg.html, /<title>([^<]*)<\/title>/)); pg.h1 = norm(grab(pg.html, /<h1[^>]*>([\s\S]*?)<\/h1>/));
   pg.description = norm(grab(pg.html, /<meta name="description" content="([^"]*)"/));

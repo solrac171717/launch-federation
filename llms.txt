@@ -15,6 +15,12 @@ Clients get a visibility dashboard (a globe of zones, tracked questions per AI a
 - [Terms of service of the agency (Spanish)](%SITE_URL%/terminos.html)
 - [Privacy policy of the agency (Spanish)](%SITE_URL%/privacidad.html)
 
+## Guides and free tools (Spanish)
+- [Recursos de SEO para IA: all guides and tools](%SITE_URL%/recursos)
+- [Calculadora de tráfico perdido por AI Overviews: clicks, leads and euros lost to Google's AI Overviews](%SITE_URL%/herramientas/calculadora-trafico-ai-overviews)
+- [Cómo aparecer en ChatGPT siendo una clínica dental](%SITE_URL%/guias/aparecer-en-chatgpt-clinica-dental)
+- [Cómo aparecer en ChatGPT siendo una inmobiliaria](%SITE_URL%/guias/aparecer-en-chatgpt-inmobiliaria)
+
 ## Separate product: Owned Map asset tracker (English)
 Owned Map also has an asset tracker for property, vehicles, boats and aircraft at %SITE_URL%/activos. It is a separate product with its own pricing.
 

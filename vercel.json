@@ -29,6 +29,14 @@
     {
       "source": "/activos",
       "destination": "/activos.html"
+    },
+    {
+      "source": "/recursos",
+      "destination": "/recursos.html"
+    },
+    {
+      "source": "/(guias|herramientas)/:slug",
+      "destination": "/$1/:slug.html"
     }
   ],
   "headers": [

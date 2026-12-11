@@ -39,7 +39,7 @@ createServer(async (req, res) => {
   }
   try {
     const f = join(root, p === '' ? 'index.html' : p);
-    const data = await readFile(f);
-    res.writeHead(200, { 'content-type': types[extname(f)] || 'application/octet-stream' }).end(data);
+    const data = await readFile(f).catch(e => { if (!extname(f)) return readFile(f.replace(/[\\/]$/, '') + '.html'); throw e; }); // clean URLs, as the Vercel rewrites serve them
+    res.writeHead(200, { 'content-type': types[extname(f) || '.html'] || 'application/octet-stream' }).end(data);
   } catch { res.writeHead(404).end('Not found'); }
 }).listen(process.env.PORT || 4173, () => console.log('Owned Map on http://localhost:' + (process.env.PORT || 4173)));
