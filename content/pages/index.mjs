@@ -3,8 +3,11 @@
 import calculadora from './calculadora-trafico-ai-overviews.mjs';
 import dental from './aparecer-en-chatgpt-clinica-dental.mjs';
 import inmobiliaria from './aparecer-en-chatgpt-inmobiliaria.mjs';
+import abogados from './aparecer-en-chatgpt-despacho-de-abogados.mjs';
+import estetica from './aparecer-en-chatgpt-clinica-estetica.mjs';
+import robots from './comprobador-robots-txt-bots-ia.mjs';
 
-const ARTICLES = [calculadora, dental, inmobiliaria];
+const ARTICLES = [calculadora, robots, dental, inmobiliaria, abogados, estetica];
 
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const section = (title, items) => items.length ? `<h2>${title}</h2>\n<ul class="g-cards">${items.map(p => `<li><small>${esc(p.kicker || '')}</small><a href="${p.path}">${esc(p.crumb)}</a><p>${esc(p.description)}</p></li>`).join('')}</ul>` : '';

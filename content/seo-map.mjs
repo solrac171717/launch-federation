@@ -20,6 +20,9 @@ export const SEO_MAP = [
   { path: '/herramientas/calculadora-trafico-ai-overviews', type: 'tool', primary: 'calculadora de trafico perdido por ai overviews', secondary: ['calculadora ai overviews', 'cuanto trafico quitan los ai overviews'] },
   { path: '/guias/aparecer-en-chatgpt-clinica-dental', type: 'guide', primary: 'aparecer en chatgpt siendo una clinica dental', secondary: ['chatgpt para clinicas dentales', 'posicionamiento en chatgpt clinica dental'] },
   { path: '/guias/aparecer-en-chatgpt-inmobiliaria', type: 'guide', primary: 'aparecer en chatgpt siendo una inmobiliaria', secondary: ['chatgpt para inmobiliarias', 'posicionamiento en chatgpt inmobiliaria'] },
+  { path: '/guias/aparecer-en-chatgpt-despacho-de-abogados', type: 'guide', primary: 'aparecer en chatgpt siendo un despacho de abogados', secondary: ['chatgpt para despachos de abogados'] },
+  { path: '/guias/aparecer-en-chatgpt-clinica-estetica', type: 'guide', primary: 'aparecer en chatgpt siendo una clinica estetica', secondary: ['chatgpt para clinicas esteticas'] },
+  { path: '/herramientas/comprobador-robots-txt-bots-ia', type: 'tool', primary: 'comprobador de robots txt para bots de ia', secondary: ['comprobar si bloqueo gptbot'] },
   { path: '/privacy.html', type: 'legal' },
   { path: '/terms.html', type: 'legal' },
   { path: '/privacidad.html', type: 'legal' },
@@ -30,8 +33,6 @@ export const SEO_MAP = [
  *  Order = priority (lowest competition and highest buyer intent first). Move an entry to SEO_MAP when the page goes live. */
 export const PLANNED = [
   // Sector guides: same intent, different buyer, so each owns its own vertical phrase
-  { path: '/guias/aparecer-en-chatgpt-despacho-de-abogados', type: 'guide', primary: 'aparecer en chatgpt siendo un despacho de abogados', secondary: ['chatgpt para despachos de abogados'] },
-  { path: '/guias/aparecer-en-chatgpt-clinica-estetica', type: 'guide', primary: 'aparecer en chatgpt siendo una clinica estetica', secondary: ['chatgpt para clinicas esteticas'] },
   { path: '/guias/aparecer-en-chatgpt-asesoria-fiscal', type: 'guide', primary: 'aparecer en chatgpt siendo una asesoria', secondary: ['chatgpt para asesorias y gestorias'] },
   { path: '/guias/aparecer-en-chatgpt-empresa-de-reformas', type: 'guide', primary: 'aparecer en chatgpt siendo una empresa de reformas', secondary: ['chatgpt para empresas de reformas'] },
   { path: '/guias/aparecer-en-chatgpt-clinica-de-fisioterapia', type: 'guide', primary: 'aparecer en chatgpt siendo una clinica de fisioterapia', secondary: ['chatgpt para fisioterapeutas'] },
@@ -43,7 +44,6 @@ export const PLANNED = [
   { path: '/guias/aparecer-en-chatgpt-hotel', type: 'guide', primary: 'aparecer en chatgpt siendo un hotel', secondary: ['chatgpt para hoteles'] },
   { path: '/guias/aparecer-en-chatgpt-abogado-de-inmigracion-estados-unidos', type: 'guide', primary: 'aparecer en chatgpt siendo abogado de inmigracion', secondary: ['chatgpt para abogados de inmigracion'] },
   // Tools: free, linkable, each answers one task
-  { path: '/herramientas/comprobador-robots-txt-bots-ia', type: 'tool', primary: 'comprobador de robots txt para bots de ia', secondary: ['comprobar si bloqueo gptbot'] },
   { path: '/herramientas/generador-schema-negocio-local', type: 'tool', primary: 'generador de schema para negocio local', secondary: ['generador de datos estructurados localbusiness'] },
   { path: '/herramientas/plantilla-medir-visibilidad-en-ia', type: 'tool', primary: 'plantilla para medir la visibilidad en ia', secondary: ['plantilla de prompts para medir marca en chatgpt'] },
   { path: '/herramientas/calculadora-roi-seo', type: 'tool', primary: 'calculadora de roi de seo', secondary: ['calcular rentabilidad del seo'] },

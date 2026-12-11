@@ -9,7 +9,8 @@ export const waFor = p => `${WA}%20(vengo%20de%3A%20${encodeURIComponent((p.crum
 const ctaBtn = (p, where, label = 'Agendar llamada gratis por WhatsApp') => `<a class="g-btn g-wa" href="${waFor(p)}" target="_blank" rel="noopener" data-where="${where}"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.5-.2Z"/></svg>${label}</a>`;
 /** A CTA in the middle of the text: shown before the third section of every guide. */
 const midCta = p => `<aside class="g-mid"><div><p class="g-mid-t">¿Prefieres que lo hagamos por ti?</p><p>Agenda una llamada gratis de 15 minutos y te decimos qué te está costando clientes en ChatGPT y Google.</p></div>${ctaBtn(p, 'g-mid')}</aside>`;
-const withMidCta = (html, p) => { let n = 0; return html.replace(/<h2 id=/g, m => (++n === 3 ? midCta(p) + '\n' : '') + m); };
+const midCta2 = p => `<aside class="g-mid g-mid-dark"><div><p class="g-mid-t">+30 % en 90 días o el trabajo es gratis</p><p>Esa es nuestra garantía por escrito. Cuéntanos tu caso por WhatsApp y te decimos por dónde empezar.</p></div>${ctaBtn(p, 'g-mid2', 'Hablar ahora por WhatsApp')}</aside>`;
+const withMidCta = (html, p) => { let n = 0; return html.replace(/<h2 id=/g, m => (++n === 3 ? midCta(p) + '\n' : n === 6 ? midCta2(p) + '\n' : '') + m); };
 
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const plain = h => String(h).replace(/<[^>]*>/g, '').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
@@ -77,6 +78,7 @@ ${ld}
       ${p.kicker ? `<p class="g-kick">${esc(p.kicker)}</p>` : ''}
       <h1>${p.h1}</h1>
       <p class="g-lead">${p.lead}</p>
+      <div class="g-hero-cta">${ctaBtn(p, 'g-hero', 'Agenda tu llamada gratis por WhatsApp')}<ul class="g-trust"><li>Respuesta rápida</li><li>15 min, sin compromiso</li><li>Garantía +30 % en 90 días</li></ul></div>
       ${p.type !== 'hub' ? `<p class="g-meta">Por el equipo de Owned Map · Actualizado el <time datetime="${p.updated || p.published}">${fecha(p.updated || p.published)}</time>${p.mins ? ` · ${p.mins} min de lectura` : ''}</p>` : ''}
     </header>
     ${p.tool ? p.tool + `\n    <aside class="g-mid g-after-tool"><div><p class="g-mid-t">¿Quieres recuperar ese tráfico?</p><p>En una llamada gratis de 15 minutos te decimos cómo hacerlo en tu caso.</p></div>${ctaBtn(p, 'g-tool')}</aside>` : ''}
